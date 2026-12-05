@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Реестр операторов по приёму платежей — справочник</title>
-<meta name="description" content="Справочный снимок реестра операторов по приёму платежей Банка России. Поиск по ИНН, ОГРН, наименованию, домену. Проверка расчётных центров и операторов, принимающих платежи физлиц (ЖКХ, связь и др.).">
+<meta name="description" content="Справочный снимок реестра операторов по приёму платежей Банка России. Поиск по ИНН, ОГРН, наименованию, домену. Проверка расчётных центров и операторов, принимающих платежи физлиц (ЖКХ, связь и др.). Отсутствие в реестре не означает незаконность платежа: приём могут вести агенты и субагенты.">
 <link rel="canonical" href="https://prog815.github.io/payment-acceptance-registry/">
 <meta property="og:title" content="Реестр операторов по приёму платежей — справочник">
-<meta property="og:description" content="Проверка оператора по приёму платежей по данным Банка России: ИНН, ОГРН, дата внесения, статус, адрес, сайты, телефоны.">
+<meta property="og:description" content="Проверка оператора по приёму платежей по данным Банка России: ИНН, ОГРН, дата внесения, статус, адрес, сайты, телефоны и email. Отсутствие в реестре не означает незаконность платежа: приём могут вести агенты и субагенты.">
 <meta property="og:url" content="https://prog815.github.io/payment-acceptance-registry/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
@@ -20,7 +20,7 @@
   "@context": "https://schema.org",
   "@type": "Dataset",
   "name": "Реестр операторов по приёму платежей",
-  "description": "Справочный снимок открытых данных Банка России об операторах по приёму платежей: реквизиты юридического лица (ИНН, ОГРН, наименование, адрес), статус, дата внесения, контакты (сайты, телефоны, email), дата исключения.",
+  "description": "Справочный снимок открытых данных Банка России об операторах по приёму платежей: реквизиты юридического лица (ИНН, ОГРН, полное и сокращённое наименование, адрес), статус, дата внесения, контакты (сайты, домены, телефоны, email), дата исключения. Отсутствие организации в реестре операторов не означает, что платёж незаконен: приём платежей могут вести платёжные агенты и субагенты, которые не входят в этот реестр.",
   "url": "https://prog815.github.io/payment-acceptance-registry/",
   "isPartOf": {
     "@type": "WebSite",
@@ -348,7 +348,7 @@
 <div class="wrap">
   <header class="hero">
     <h1>Реестр операторов по приёму платежей</h1>
-    <p class="sub">Справочный снимок реестра Банка России. Проверьте расчётный центр или оператора, принимающего платежи физлиц (ЖКХ, связь и др.): ИНН, ОГРН, статус, дата внесения, адрес и контакты.</p>
+    <p class="sub">Справочный снимок реестра Банка России. Проверьте расчётный центр или оператора, принимающего платежи физлиц (ЖКХ, связь и др.): ИНН, ОГРН, статус, дату внесения, адрес, сайты, телефоны и email. Отсутствие организации в реестре не означает незаконность платежа: приём могут вести агенты и субагенты.</p>
   </header>
 
   <noscript>
@@ -361,7 +361,7 @@
     <div class="searchbar">
       <input id="q" type="text" autocomplete="off" spellcheck="false"
              placeholder="Поиск по ИНН, ОГРН, наименованию или домену..."
-             title="Точный поиск: 10 цифр — ИНН, 13 цифр — ОГРН, домен — точное совпадение.">
+             title="Точный поиск: 10 цифр — ИНН, 13 цифр — ОГРН, домен — точное совпадение. Статус выбирается фильтром ниже.">
     </div>
     <div class="filters">
       <select id="status-filter" title="Фильтр по статусу оператора"></select>
@@ -396,12 +396,12 @@
       </div>
       <div>
         <div class="row-label">Первоисточники для сверки:</div>
-        <a href="https://www.cbr.ru/admissionfinmarket/navigator/opp/" target="_blank" rel="noopener">Операторы по приёму платежей на сайте Банка России</a> ·
-        <a href="https://github.com/prog815/payment-acceptance-registry#readme" target="_blank" rel="noopener" title="Исходный код и описание справочника">О справочнике</a>
+        <a href="https://cbr.ru/admissionfinmarket/navigator/opp/" target="_blank" rel="noopener">Операторы по приёму платежей на сайте Банка России</a> ·
+        <a href="https://github.com/prog815/payment-acceptance-registry#readme" target="_blank" rel="noopener" title="Исходный код и описание справочника (откроется текст README)">О справочнике</a>
       </div>
       <div>
         <div class="row-label">Экосистема проектов:</div>
-        <a href="https://prog815.github.io/" title="Перейти на центральный хаб «Классик»">Центральный хаб «Классик»</a>
+        <a href="https://prog815.github.io/" target="_blank" rel="noopener" title="Перейти на центральный хаб «Классик»">Центральный хаб «Классик»</a>
       </div>
       <div>
         <div class="row-label">Обсуждение проекта и обратная связь:</div>
@@ -409,7 +409,7 @@
         <a href="https://t.me/AlekseyEnin" target="_blank" rel="me noopener">Telegram</a> ·
         <a href="https://max.ru/channel_prog815" target="_blank" rel="me noopener">MAX</a> ·
         <a href="https://www.linkedin.com/in/eavprog/" target="_blank" rel="me noopener">LinkedIn</a> ·
-        <a href="https://x.com/EninAleksey" target="_blank" rel="me noopener">X (Twitter)</a>
+        <a href="https://x.com/EninAleksey" target="_blank" rel="me noopener">X</a>
       </div>
     </div>
 
@@ -417,6 +417,7 @@
       Справочный снимок официального реестра операторов по приёму платежей Банка России.<br><br>
       Главный сценарий — поиск по ИНН или ОГРН из квитанции или чека.<br><br>
       <b>Важно:</b> отсутствие организации в этом реестре НЕ означает, что платёж незаконен. Банк России разрешает приём платежей через платёжных субагентов и платёжных агентов, которые не входят в реестр операторов.<br><br>
+      В текущей версии показаны и действующие операторы, и исключённые из реестра — с датой исключения, если она указана в выгрузке.<br><br>
       Данные обновляются ежедневно.
     </p>
   </footer>
@@ -441,8 +442,12 @@
   var currentPureId = false;
 
   var DEFAULT_STATUS = 'Действующий';
+  var EXCLUDED_STATUS = 'Исключён';
   var ALL_STATUS = 'Все статусы';
   var effectiveDefaultStatus = DEFAULT_STATUS;
+
+  // Миграция на хаб: данные читаются отсюда (тот же origin => CORS не нужен)
+  var HUB_DATA = 'https://prog815.github.io/data/payment_acceptance/';
 
   var els = {
     q: document.getElementById('q'),
@@ -473,6 +478,23 @@
     if(m10 === 1 && m100 !== 11) return one;
     if(m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
     return many;
+  }
+
+  // Устойчивое форматирование даты: DD.MM.YYYY проходит как есть, ISO YYYY-MM-DD переформатируется
+  function formatDate(s){
+    if(!s) return '';
+    s = String(s).trim();
+    if(s.indexOf('T') !== -1) s = s.split('T')[0];
+    if(/^\d{2}\.\d{2}\.\d{4}$/.test(s)) return s;
+    var p = s.split('-');
+    if(p.length === 3 && /^\d{4}$/.test(p[0]) && /^\d{2}$/.test(p[1]) && /^\d{2}$/.test(p[2])) {
+      return p[2] + '.' + p[1] + '.' + p[0];
+    }
+    return s;
+  }
+
+  function domainKey(d){
+    return String(d == null ? '' : d).trim().toLowerCase().replace(/^www\./, '');
   }
 
   function highlight(text, tokens){
@@ -513,9 +535,17 @@
     return normName(q).split(/\s+/).filter(Boolean).map(function(t){
       if(/^\d{10}$/.test(t)) return { inn: t };
       if(/^\d{13}$/.test(t)) return { ogrn: t };
-      if(/^[a-zа-я0-9-]+(?:\.[a-zа-я0-9-]+)+$/i.test(t) && !/^\d{1,2}\.\d{1,2}\.\d{4}$/.test(t)) {
-         return { domain: t.toLowerCase().replace(/^www\./, '') };
+
+      // Домен: должен содержать хотя бы одну букву и точку; не должен быть датой или чисто числовой строкой.
+      if(
+        /^[a-zа-я0-9-]+(?:\.[a-zа-я0-9-]+)+$/i.test(t) &&
+        /[a-zа-я]/i.test(t) &&
+        !/^\d{1,2}\.\d{1,2}\.\d{4}$/.test(t) &&
+        !/^[\d.]+$/.test(t)
+      ) {
+        return { domain: domainKey(t) };
       }
+
       return { text: t };
     });
   }
@@ -524,11 +554,14 @@
     return parsed.length === 1 && (parsed[0].inn || parsed[0].ogrn || parsed[0].domain);
   }
 
+  // Haystack для ОПП: НЕ включает поле Статус (оно выбирается фильтром).
+  // Включает контакты: сайты, домены, телефоны, email.
   function recordBlob(r){
     var parts = [
       r.id, r.ogrn, r.inn,
       r.name, r.short_name, r.address,
-      r.reg_date, r.excl_date
+      r.reg_date, formatDate(r.reg_date),
+      r.excl_date, formatDate(r.excl_date)
     ];
     if(r.sites && r.sites.length) parts.push(r.sites.join(' '));
     if(r.domains && r.domains.length) parts.push(r.domains.join(' '));
@@ -549,7 +582,7 @@
         var d = p.domain;
         var found = false;
         for(var k=0; k<r.domains.length; k++){
-          var rd = r.domains[k].toLowerCase().replace(/^www\./, '');
+          var rd = domainKey(r.domains[k]);
           if(rd === d || rd === 'www.' + d || d === 'www.' + rd) { found = true; break; }
         }
         if(!found) return false;
@@ -584,7 +617,7 @@
 
     var prio = {};
     prio[DEFAULT_STATUS] = 0;
-    prio['Исключён'] = 1;
+    prio[EXCLUDED_STATUS] = 1;
 
     var list = Object.keys(statuses).sort(function(a,b){
       var pa = prio[a] != null ? prio[a] : 99;
@@ -649,15 +682,19 @@
     els.clearAll.style.display = (hasQuery || hasCode || filtersActive()) ? 'block' : 'none';
   }
 
+  function statusFooterLabel(st){
+    if(st === DEFAULT_STATUS) return 'действующих';
+    if(st === EXCLUDED_STATUS) return 'исключённых';
+    return String(st || '').toLowerCase();
+  }
+
   async function boot(){
     try{
       startLoadingTicker();
 
-      var base = location.pathname.replace(/index\.html$/, '');
-      if(base.charAt(base.length - 1) !== '/') base += '/';
-
-      var raw = await loadJsonGz(base + 'payment_acceptance.json.gz');
-      META = await loadJsonGz(base + 'payment_acceptance_meta.json.gz');
+      // Чтение с хаба (миграция v2.0). Тот же origin => без CORS; cache:'no-cache' внутри loadJsonGz.
+      var raw = await loadJsonGz(HUB_DATA + 'payment_acceptance.json.gz');
+      META = await loadJsonGz(HUB_DATA + 'payment_acceptance_meta.json.gz');
 
       if(!Array.isArray(raw)) throw new Error('bad data shape');
 
@@ -665,20 +702,44 @@
       populateFilters();
 
       if(META){
-        ACT_DATE = META.actualization_date || '—';
+        ACT_DATE = formatDate(META.actualization_date || '—') || '—';
         var n = META.records_count || DATA.length;
         var baseStats = 'В справочнике ' + fmt(n) + ' ' + plural(n, 'запись', 'записи', 'записей') + '.';
 
-        var activeCount = 0;
-        var exclCount = 0;
-        for(var i=0; i<DATA.length; i++){
-          if(DATA[i].status === 'Действующий') activeCount++;
-          else if(DATA[i].status === 'Исключён') exclCount++;
-        }
-
         var parts = [];
-        if(activeCount) parts.push(fmt(activeCount) + ' действующих');
-        if(exclCount) parts.push(fmt(exclCount) + ' исключённых');
+        var cc = META.category_counts || null;
+
+        if(cc && typeof cc === 'object'){
+          var ordered = [DEFAULT_STATUS, EXCLUDED_STATUS];
+          var seen = {};
+
+          for(var oi=0; oi<ordered.length; oi++){
+            var st = ordered[oi];
+            var cnt = Number(cc[st] || 0);
+            if(cnt > 0){
+              parts.push(fmt(cnt) + ' ' + statusFooterLabel(st));
+              seen[st] = 1;
+            }
+          }
+
+          var extra = Object.keys(cc).filter(function(k){ return !seen[k]; });
+          for(var ei=0; ei<extra.length; ei++){
+            var est = extra[ei];
+            var ecnt = Number(cc[est] || 0);
+            if(ecnt > 0){
+              parts.push(fmt(ecnt) + ' ' + statusFooterLabel(est));
+            }
+          }
+        } else {
+          var activeCount = 0;
+          var exclCount = 0;
+          for(var i=0; i<DATA.length; i++){
+            if(DATA[i].status === DEFAULT_STATUS) activeCount++;
+            else if(DATA[i].status === EXCLUDED_STATUS) exclCount++;
+          }
+          if(activeCount) parts.push(fmt(activeCount) + ' действующих');
+          if(exclCount) parts.push(fmt(exclCount) + ' исключённых');
+        }
 
         els.footstats.textContent = baseStats + (parts.length ? ' ' + parts.join(' · ') + '.' : '') + ' Все операторы из выгрузки.';
         els.footdate.textContent = 'Данные актуальны на: ' + ACT_DATE;
@@ -692,6 +753,7 @@
       var qParam = urlParams.get('q');
 
       if(codeParam){
+        // ID может быть ОГРН или fallback ИНН; показываем ВСЕ совпадения.
         var found = DATA.filter(function(r){ return r.id === codeParam; });
         if(found.length){
           activeDeepLinkCode = codeParam;
@@ -700,6 +762,7 @@
           els.q.value = codeParam;
         }
       } else if(qParam){
+        // Поддержка ?q= (шаринг поискового запроса)
         els.q.value = qParam;
       }
 
@@ -707,6 +770,7 @@
         currentParsed = parseQuery(els.q.value);
         currentPureId = isPureId(currentParsed);
         if(currentPureId){
+          // Чисто-ID-запрос обходит фильтры, чтобы дефолт «Действующий» не спрятал исключённую запись.
           els.statusFilter.value = ALL_STATUS;
         }
       }
@@ -844,15 +908,21 @@
   }
 
   function statusBadgeHTML(status){
-    if(status === 'Действующий'){
+    if(status === DEFAULT_STATUS){
       return '<span class="status-badge status-active" title="Действующий оператор по данным выгрузки Банка России">🟢 Действующий</span>';
     }
-    return '<span class="status-badge status-inactive" title="Оператор исключён из реестра">🔴 ' + esc(status || 'Исключён') + '</span>';
+    return '<span class="status-badge status-inactive" title="Оператор исключён из реестра">🔴 ' + esc(status || EXCLUDED_STATUS) + '</span>';
   }
 
   function detailRow(lbl, val, title, queryTokens){
     if(!val) return '';
     return '<div title="' + esc(title) + '"><span class="lbl">' + esc(lbl) + '</span> <span class="val">' + highlight(val, queryTokens) + '</span></div>';
+  }
+
+  function detailDateRow(lbl, val, title, queryTokens){
+    var d = formatDate(val);
+    if(!d) return '';
+    return '<div title="' + esc(title) + '"><span class="lbl">' + esc(lbl) + '</span> <span class="val">' + highlight(d, queryTokens) + '</span></div>';
   }
 
   function cardHTML(r, queryTokens){
@@ -868,8 +938,8 @@
     ];
     if(r.inn) shareLines.push('ИНН: ' + r.inn);
     if(r.ogrn) shareLines.push('ОГРН: ' + r.ogrn);
-    if(r.reg_date) shareLines.push('Дата внесения: ' + r.reg_date);
-    if(r.excl_date) shareLines.push('Дата исключения: ' + r.excl_date);
+    if(r.reg_date) shareLines.push('Дата внесения: ' + formatDate(r.reg_date));
+    if(r.excl_date) shareLines.push('Дата исключения: ' + formatDate(r.excl_date));
     if(r.address) shareLines.push('Адрес: ' + r.address);
     if(r.sites && r.sites.length) shareLines.push('Сайты: ' + r.sites.join(', '));
     if(r.phones && r.phones.length) shareLines.push('Телефоны: ' + r.phones.join(', '));
@@ -892,25 +962,26 @@
     }
 
     details.push(detailRow('Сокращённое наименование:', r.short_name, 'Сокращённое наименование', queryTokens));
-    details.push(detailRow('Дата внесения:', r.reg_date, 'Дата внесения в реестр', queryTokens));
+    details.push(detailDateRow('Дата внесения:', r.reg_date, 'Дата внесения в реестр', queryTokens));
     details.push(detailRow('Адрес:', r.address, 'Адрес юридического лица', queryTokens));
 
     var warnHtml = '';
-    if(r.status === 'Исключён'){
-      var exclText = r.excl_date ? 'Дата исключения: ' + r.excl_date : 'Дата исключения в выгрузке не указана';
+    if(r.status === EXCLUDED_STATUS){
+      var exclDate = formatDate(r.excl_date);
+      var exclText = exclDate ? 'Дата исключения: ' + exclDate : 'Дата исключения в выгрузке не указана';
       warnHtml = '<div class="warn-block" title="Оператор исключён из реестра Банка России">⚠️ Оператор исключён из реестра Банка России.<br>' + esc(exclText) + '</div>';
     }
 
-    var contactsHtml = '';
-    
+    var contactsBlocks = [];
+
     if(r.sites && r.sites.length){
       var siteChips = [];
       for(var k=0; k<r.sites.length; k++){
         var s = r.sites[k];
-        var href = s.startsWith('http') ? s : 'http://' + s;
+        var href = /^https?:\/\//i.test(s) ? s : 'http://' + s;
         siteChips.push('<a class="chip-link" href="' + esc(href) + '" target="_blank" rel="noopener nofollow" title="Открыть сайт ' + esc(s) + '">' + highlight(s, queryTokens) + '</a>');
       }
-      contactsHtml += '<div title="Официальные сайты из выгрузки Банка России"><span class="lbl">Сайты:</span><div class="chips-list">' + siteChips.join('') + '</div></div>';
+      contactsBlocks.push('<div title="Официальные сайты из выгрузки Банка России"><span class="lbl">Сайты:</span><div class="chips-list">' + siteChips.join('') + '</div></div>');
     }
 
     if(r.domains && r.domains.length){
@@ -918,7 +989,7 @@
       for(var k=0; k<r.domains.length; k++){
         domChips.push('<span class="chip" title="Домен">' + highlight(r.domains[k], queryTokens) + '</span>');
       }
-      contactsHtml += '<div title="Домены сайтов"><span class="lbl">Домены:</span><div class="chips-list">' + domChips.join('') + '</div></div>';
+      contactsBlocks.push('<div title="Домены сайтов"><span class="lbl">Домены:</span><div class="chips-list">' + domChips.join('') + '</div></div>');
     }
 
     if(r.phones && r.phones.length){
@@ -928,7 +999,7 @@
         var telHref = 'tel:' + ph.replace(/[^\d+]/g, '');
         phChips.push('<a class="chip-link" href="' + esc(telHref) + '" title="Позвонить по номеру ' + esc(ph) + '">' + highlight(ph, queryTokens) + '</a>');
       }
-      contactsHtml += '<div title="Контактные телефоны"><span class="lbl">Телефоны:</span><div class="chips-list">' + phChips.join('') + '</div></div>';
+      contactsBlocks.push('<div title="Контактные телефоны"><span class="lbl">Телефоны:</span><div class="chips-list">' + phChips.join('') + '</div></div>');
     }
 
     if(r.emails && r.emails.length){
@@ -937,8 +1008,10 @@
         var em = r.emails[k];
         emChips.push('<a class="chip-link" href="mailto:' + esc(em) + '" title="Написать на ' + esc(em) + '">' + highlight(em, queryTokens) + '</a>');
       }
-      contactsHtml += '<div title="Адреса электронной почты"><span class="lbl">Email:</span><div class="chips-list">' + emChips.join('') + '</div></div>';
+      contactsBlocks.push('<div title="Адреса электронной почты"><span class="lbl">Email:</span><div class="chips-list">' + emChips.join('') + '</div></div>');
     }
+
+    var contactsHtml = contactsBlocks.length ? '<div class="details-grid">' + contactsBlocks.join('') + '</div>' : '';
 
     return '<article class="card' + (isHighlight ? ' highlight' : '') + '">' +
       '<div class="row1">' +
